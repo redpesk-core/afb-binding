@@ -19,9 +19,9 @@ The signaling agent:
 
 - creates event objects, giving their name
 - adds or removes clients subscribers of its event objects
-- push data (even empty data) to the subscribers of event object at any time
+- push data (even empty data) to the subscribers of event objects at any time
 
-These basis are summarized on the following figure:
+This basis is summarized in the following figure:
 
 ![scenario of using events](pictures/signaling-basis.svg)
 
@@ -40,10 +40,10 @@ Subscription must :
 
 These two aspects are not handled by the same piece of software.
 
-1. Generating the data is the responsibility of the developer of the signaling agent
+1. Generating the data is the responsibility of the developer of the signaling agent.
 1. Delivering the data is handled by the framework.
 
-When a client subscribes for data, the agent must:
+When a client subscribes to data, the agent must:
 
 1. Check that the subscription request is correct.
 1. Establish the computation chain of the required data (if not already done).
@@ -54,19 +54,19 @@ When a client subscribes for data, the agent must:
 The first two steps do not involve the framework.
 They are linked to the business logic of the binding.
 The request can be any description of the requested data
-and the computing stream can be of any nature,
-this is specific to the binding.
+and the computing stream can be of any nature.
+This is specific to the binding.
 
 Steps 3 and 4 are bound to the framework.
 
 The agent must create an object for handling the propagation of produced
 data to its clients.
-That object is called “event” in the framework.
+This object is called “event” in the framework.
 An event has a name that allows clients to distinguish it from other
 events.
 
 Events are created using the ***afb\_api\_make\_event*** function
-that takes the api that creates the event and the name of the event.
+that takes the API that creates the event and the name of the event.
 Example:
 
 ```c
@@ -87,17 +87,17 @@ Example:
     rc = afb_req_subscribe(req, event);
 ```
 
-When successful, this function make the connection between the event and
+When successful, this function makes the connection between the event and
 the client that emitted the request.
 The client becomes a subscriber of the event until it unsubscribes or disconnects.
 The ***afb\_req\_subscribe*** function will fail:
 
 - if the client connection is weak.
-- if the request comes from a HTTP link.
+- if the request comes from an HTTP link.
 
 To receive signals, the client must be connected.
 
-The AGL framework allows connections using WebSocket.
+The redpesk framework allows connections using WebSocket.
 
 The name of the event is either a well known name or an ad hoc name
 forged for the use case.
@@ -116,11 +116,11 @@ The designer of the signaling agent has two options for naming:
 1. names can be the same (“speed” for example) with sent data
   self describing itself or having a specific tag (requiring from
   clients awareness about requesting both kinds of speed isn't safe).
-1. names of the event include the variations (by example:
+1. names of the event include the variations (for example:
   “speed-km/h-1Hz” and “speed-mph-2Hz”) and, in that case, sent data
   can self describe itself or not.
 
-In both cases, the signaling agent might have to send the name of the
+In both cases, the signaling agent may have to send the name of the
 event and/or an associated tag to its client in the reply of the
 subscription.
 This is part of the step 5 above.
@@ -132,7 +132,7 @@ The framework only uses the event (not its name) for:
 - pushing
 
 When the requested data is already generated and the event used for
-pushing it already exists, the signaling agent must not instantiate a
+pushing already exists, the signaling agent must not instantiate a
 new processing chain and must not create a new event object for pushing
 data.
 The signaling agent must reuse the existing chain and event.
@@ -167,7 +167,7 @@ will receive an event of name ***api/event***.
 
 ### Generating and pushing signals and data
 
-This of the responsibility of the designer of the signaling agent
+This is the responsibility of the designer of the signaling agent
 to establish the processing chain for generating events.
 
 When a data is generated and ready to be pushed, the signaling agent
@@ -185,12 +185,12 @@ Example:
 The function ***afb\_event\_push*** pushes json data to all the subscribers.
 It then returns the count of subscribers.
 When the count is zero, there is no subscriber listening for the event.
-The example above shows that in that case, the signaling agent stops to
-generate data for the event and tells that it doesn't use it anymore by calling
+The example above shows that in that case, the signaling agent stops
+generating data for the event and tells that it doesn't use it anymore by calling
 **afb\_event\_unref**.
 
 This is one possible option.
-Other valuable options are:
+Other possible options are:
 
 - do nothing and continue to generate and push the event.
 - just stop to generate and push the data but keep the event existing.
@@ -200,11 +200,9 @@ Other valuable options are:
 Understanding what a client expects when it receives signals, events or
 data shall be the most important topic of the designer of a signaling
 agent.
-The good point here is that because JSON[^1] is the exchange
-format, structured data can be sent in a flexible way.
 
-The good design is to allow as much as possible the client to describe
-what is needed with the goal to optimize the processing to the
+The exchange format is flexible to allow the client to describe
+what is needed, with the goal to optimize the processing to the
 requirements only.
 
 ### The exceptional case of wide broadcast
@@ -251,15 +249,15 @@ Binding can designate an event handling function using the field **onevent**
 of the structure **afb_binding_t**.
 
 This function is called when an event is broadcasted or when an event that the
-api subscribed to (through call or subcall mechanism) is pushed.
-That behavior allows a service to react to an event and do what it is to do if
+API subscribed to (through call or subcall mechanism) is pushed.
+That behaviour allows a service to react to an event and do what it has to do if
 this is relevant for it.
-(ie: car back camera detects imminent collision and broadcast it, then
-appropriate service enable parking brake.).
+(ie: car back camera detects imminent collision and broadcasts it, then
+appropriate service enables parking brake).
 
 ### Event handlers
 
-The apis functions allow to declare event handling callbacks. These callbacks are
-called on reception of an  event matching a pattern and a receive in more that
-the event name and its companion JSON data, a user defined closure and the api
+The APIs functions allow to declare event handling callbacks. These callbacks are
+called on reception of an event matching a pattern and a receive in more that
+the event name and its companion JSON data, a user defined closure and the API
 that is used to create it.

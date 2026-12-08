@@ -31,7 +31,7 @@ Compiling:
 gcc -fPIC -shared tuto-1.c -o tuto-1.so $(pkg-config --cflags-only-I afb-binding)
 ```
 
-> Note: the variable environment variable PKG_CONFIG_PATH might be necessary
+> Note: the environment variable PKG_CONFIG_PATH may have to be
 > tuned to get **pkg-config** working properly
 
 Running it (with the binder afb-binder):
@@ -41,7 +41,7 @@ afb-binder --binding ./tuto-1.so --port 3333
 ```
 
 At this point, afb-binder has started, it loaded the binding tuto-1.so and now
-listen at localhost on the port 3333.
+listens to localhost on the port 3333.
 
 Testing using **curl**:
 
@@ -73,13 +73,13 @@ ON-REPLY 1:tuto-1/hello: OK
 
 This shows basic things:
 
-- The include to get for creating a binding
+- The file to include when creating a binding
 - How to declare the API offered by the binding
 - How to handle requests made to the binding
 
 ### Getting declarations for the binding
 
-The lines 1 and 2 show how to get the include file **afb-binding.h**.
+Lines 1 and 2 show how to get the include file **afb-binding.h**.
 
 ```c
   1 #define AFB_BINDING_VERSION 3
@@ -90,7 +90,7 @@ You must define the version of ***binding*** that you are using.
 This is done line 1 where we define that this is the version 3.
 
 If you don't define it, an error is reported and the compilation aborts.
-Note that this define is sometime done outside of the code but using
+Note that this define is sometimes done outside of the code by using
 the option -D of C compilers/preprocessors.
 
 To include **afb-binding.h** successfully, the include search path
@@ -105,8 +105,8 @@ pkg-config --cflags-only-I afb-binding
 
 > Note for **C++** developers:
 >
-> The ***binder*** currently expose a draft version of **C++** api.
-> To get it include the file <**afb/afb-binding**> (without **.h**).
+> The ***binder*** currently expose a **DRAFT** version of **C++** API.
+> To get it, include the file <**afb/afb-binding**> (without **.h**).
 
 
 ### Declaring the API of the binding
@@ -135,16 +135,16 @@ The structure **afbBindingExport** actually tells that:
 - the array of verbs is the above defined one
 
 The exported list of verb is specified by an array of structures of
-type **afb_verb_t**, each describing a verb, ended with a verb NULL (line 12).
+type **afb_verb_t**, each describing a verb, ended with the verb NULL (line 12).
 
 The only defined verb here (line 11) is named **hello** (field **.verb**)
-and the function that handle the related request is **hello**
+and the function that handles the related request is **hello**
 (field **.callback**).
 
 ### Handling binder's requests
 
-When the ***binder*** receives a request for the verb **hello** of
-of the api **tuto-1**, it invoke the callback **hello** of the **binding**
+When the ***binder*** receives a request for the verb **hello**
+of the API **tuto-1**, it invokes the callback **hello** of the **binding**
 with the argument **req** that handles the client request.
 
 ```c
@@ -172,7 +172,7 @@ The 3 last parameters are sent back to the client as the reply content.
 
 ## Sample binding: tuto-2
 
-The second tutorial shows many important feature that can
+The second tutorial shows many important features that can
 commonly be used when writing a ***binding***:
 
 - initialization, getting arguments, sending replies, pushing events.

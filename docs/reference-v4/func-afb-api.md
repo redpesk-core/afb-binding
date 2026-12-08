@@ -490,7 +490,7 @@ afb_api_call(
  *
  * At call, the value pointed by nreplies must be the count of data
  * of the array replies. The values in replies are not used at call and
- * can be anything of anyvalue, the caller does not care or use it.
+ * can be anything of any value, the caller does not care or use it.
  *
  * NOTE: For convenience, the function calls 'afb_data_array_unref' for items of
  * 'params'. Thus, in the case where some data of 'params' should remain
@@ -632,13 +632,13 @@ afb_api_settings(
  *
  * By default, every API of a same binder are sharing the
  * same session. This policy can be wrong when API of a same
- * binder must be seen as independant of their binder. Calling
+ * binder must be seen as independent of their binder. Calling
  * this verb ensure that the given API run on its own session.
  *
  * @since 4.1.4
  * @since AFB_BINDING_X4R1_ITF_REVISION == 6
  *
- * @param api the api that unshares session
+ * @param api the api that un-shares session
  *
  * @returns 0 in case of success or a negative value in case of error.
  */

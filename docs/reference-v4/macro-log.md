@@ -1,5 +1,4 @@
-Macro for logging
-=================
+# Macro for logging
 
 By default, the logging macros emit the given messages
 with its formatted parameters and add the file path, the line
@@ -15,10 +14,9 @@ before including **<afb/afb-binding.h>**:
 - **AFB\_BINDING\_PRAGMA\_NO\_VERBOSE\_DETAILS**:
   if defined, only the message and its formatted arguments are shown
 
+## Logging for an API
 
-## Logging for an api
-
-The following macros must be used for logging for an **api** of type
+The following macros must be used for logging for an **API** of type
 **afb\_api\_t**.
 
 ```c
@@ -30,7 +28,6 @@ AFB_API_DEBUG(api,fmt,...)
 ```
 
 ## Logging for a request
-
 
 The following macros can be used for logging in the context
 of a request **req** of type **afb\_req\_t**:

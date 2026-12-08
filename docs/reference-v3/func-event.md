@@ -1,5 +1,4 @@
-Functions of class **afb_event**
-==============================
+# Functions of class **afb_event**
 
 ## General functions
 
@@ -38,8 +37,8 @@ const char *afb_event_name(
 
 ```c
 /**
- * Decrease the count of references to 'event'.
- * Call this function when the evenid is no more used.
+ * Decreases the count of references to 'event'.
+ * Call this function when the event is no more used.
  * It destroys the event_x2 when the reference count falls to zero.
  *
  * @param event the event
@@ -68,7 +67,7 @@ afb_event_t *afb_event_addref(
 
 ```c
 /**
- * Broadcasts widely an event of 'event' with the data 'object'.
+ * Widely broadcasts an event of 'event' with the data 'object'.
  * 'object' can be NULL.
  *
  * For convenience, the function calls 'json_object_put' for 'object'.

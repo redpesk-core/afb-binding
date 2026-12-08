@@ -3,16 +3,16 @@
 ## The global afbBindingRoot
 
 The global **afbBindingRoot** of type **afb\_api\_t** is always implicitly
-defined for bindings of version 3 or upper. It records the root api of
+defined for bindings of version 3 or upper. It records the root API of
 the binding.
 
-When the binding has a defined **afbBindingExport**,  the root api
-**afbBindingRoot** is the **afb\_pi\_t** relative to the api created for
+When the binding has a defined **afbBindingExport**, the root API
+**afbBindingRoot** is the **afb\_api\_t** relative to the API created for
 this static description.
 
-When the binding has no defined **afbBindingExport**, the root api is
-a virtual api representing the shared object of the binding. In that case
-the name of the api is the path of the shared object. Its use is restricted
+When the binding has no defined **afbBindingExport**, the root API is
+a virtual API representing the shared object of the binding. In that case
+the name of the API is the path of the shared object. Its use is restricted
 but allows log messages.
 
 ## The global afbBindingExport
@@ -20,12 +20,12 @@ but allows log messages.
 The global **afbBindingExport** is not mandatory.
 
 If **afbBindingExport** is defined and exported, it must be of the type
-**const afb\_binding\_t** and must describe the *root* api of the binding.
+**const afb\_binding\_t** and must describe the *root* API of the binding.
 
 ## The type afb\_api\_t
 
-Bindings now can declare more than one api. The counter part is that
-a new handle is needed to manage apis. These handles are of the type
+Bindings can declare more than one API. The counterpart is that
+a new handle is needed to manage APIs. These handles are of the type
 **afb\_api\_t**.
 
 ## The type afb\_binding\_t
@@ -33,7 +33,7 @@ a new handle is needed to manage apis. These handles are of the type
 The main structure, of type **afb\_binding\_t**, for describing the binding
 must be exported under the name **afbBindingExport**.
 
-This structure is defined as below.
+This structure is defined as below:
 
 ```c
 typedef struct afb_binding_v4 afb_binding_t;
@@ -117,7 +117,7 @@ struct afb_verb_v4
 };
 ```
 
-The **session** flags is one of the constant defined below:
+The **session** flag is one of the constant defined below:
 
 | Name                   | Description
 |:----------------------:|------------------------------------------------------
@@ -129,11 +129,11 @@ The **session** flags is one of the constant defined below:
 | AFB\_SESSION\_CHECK      | Requires the token to be set and valid
 | AFB\_SESSION\_CLOSE      | Implies closing the session after request processed
 
-The LOA (Level Of Assurance) is set, by binding api,
+The LOA (Level Of Assurance) is set by binding API,
 using the function **afb\_req\_session\_set\_LOA**.
-It can be check using the function **afb\_req\_session\_get\_LOA**.
+It can be checked using the function **afb\_req\_session\_get\_LOA**.
 
-The session can be closed, by binding api, using the function
+The session can be closed by binding API, using the function
  **afb\_req\_session\_close**.
 
 ## The types afb\_auth\_t and afb\_auth\_type\_t
@@ -220,7 +220,7 @@ static const afb_auth_t myauth[] = {
 
 ## The type afb\_req\_subcall\_flags\_t
 
-This is an enumeration that defines bit's positions for setting behaviour
+This is an enumeration that defines bits positions for setting behaviour
 of subcalls.
 
 | flag                       | value | description
@@ -264,7 +264,7 @@ enum afb_ctlid
 
 ## The type afb\_ctlarg\_t
 
-The union **afb\_ctlarg\_t** wrap the argument of the control message.
+The union **afb\_ctlarg\_t** wraps the argument of the control message.
 Its real value depends on a value of type afb\_ctlid\_t. That type is
 used in API's control functions.
 

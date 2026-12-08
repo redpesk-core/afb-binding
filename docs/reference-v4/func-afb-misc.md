@@ -15,7 +15,7 @@
  * receives 2 parameters:
  *
  *  - the closure as given in the call
- *  - the created api that can be initialised
+ *  - the created api that can be initialized
  *
  * This pre-initialization function must return a negative value to abort
  * the creation of the api. Otherwise, it returns a non-negative value to
@@ -50,7 +50,7 @@ afb_create_api(
  * Queue the job defined by 'callback' and 'argument' for being executed asynchronously
  * in this thread (later) or in an other thread.
  *
- * If 'delay' is not 0, it represent the minimal delay in miliseconds before the start
+ * If 'delay' is not 0, it represent the minimal delay in milliseconds before the start
  * of the job.
  *
  * If 'timeout' is not 0, it represent the maximum execution time for the job in seconds.
@@ -60,7 +60,7 @@ afb_create_api(
  * are executed in sequence in the order of there submission.
  *
  * The job is executed with the monitoring of its time and some signals like SIGSEGV and
- * SIGFPE. When a such signal is catched, the job is terminated and reexecuted but with
+ * SIGFPE. When a such signal is caught, the job is terminated and re-executed but with
  * signum being the signal number (SIGALRM when timeout expired).
  *
  * When executed, the callback function receives 2 arguments:

@@ -1,16 +1,16 @@
 strict digraph types_converts {
 
 LEGEND [shape=note,
-label="Convertion between predefined types
+label="Conversion between predefined types
 
-The prefix AFB_PREDEFINED_TYPE_
+The AFB_PREDEFINED_TYPE_ prefix
 is removed for presentation
 
-to: convert to
-to/c: convert to if valid
-to+u: convert to and update to
-from: convert from
-from+u: convert from and update from"]
+to: converts to
+to/c: converts to if valid
+to+u: converts to and updates to
+from: converts from
+from+u: converts from and updates from"]
 
 start=10;
 

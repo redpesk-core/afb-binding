@@ -27,7 +27,7 @@ afb_data_is_valid(
  *
  * A data is defined by the 5 given values defined here:
  *
- *   - type: is the public type of the data (it can be NULL -not recommanded-)
+ *   - type: is the public type of the data (it can be NULL -not recommended-)
  *   - pointer: a pointer that can be NULL
  *   - size: a size that can be zero but that must be less than 4294967296 (2**32)
  *   - dispose: a function called with closure when data is no more referenced
@@ -299,7 +299,7 @@ afb_data_rw_pointer(
 
 ```c
 /**
- * Notifies that the data changed and that any of its conversions are not
+ * Notifies that the data changed and that any of its conversions are no
  * more valid.
  *
  * @param data the data that changed
@@ -419,7 +419,7 @@ afb_data_lock_read(
 
 ```c
 /**
- * Try to locks the data for read. Always return immediately
+ * Tries to lock the data for read. Always returns immediately
  * with a status indicating whether the data has been locked
  * for read or whether it wasn't possible to lock it for read.
  *
@@ -457,7 +457,7 @@ afb_data_lock_write(
 
 ```c
 /**
- * Try to locks the data for write. Always return immediately
+ * Tries to lock the data for write. Always returns immediately
  * with a status indicating whether the data has been locked
  * for write or whether it wasn't possible to lock it for write.
  *
@@ -478,7 +478,7 @@ afb_data_try_lock_write(
 
 ```c
 /**
- * Unlock a locked data. It is an error to unlock a data that
+ * Unlocks a locked data. It is an error to unlock a data that
  * the current thread doesn't hold locked.
  *
  * @param data the data to unlock
@@ -493,7 +493,7 @@ afb_data_unlock(
 
 ```c
 /**
- * Update the value of the given data with the given value
+ * Updates the value of the given data with the given value
  *
  * @param data the data to be changed, must be mutable
  * @param value the value to set to data, possibly with conversion
@@ -511,7 +511,7 @@ afb_data_update(
 
 ```c
 /**
- * Replace 'data' with the given 'value', taking care to unreference
+ * Replaces 'data' with the given 'value', taking care to unreference
  * the assigned data. But, caution, it does not increment the reference
  * count of the assigned value.
  *
@@ -534,12 +534,12 @@ afb_data_assign(
 
 ```c
 /**
- * Add one dependency from a data to an other. This ensures
+ * Adds one dependency from a data to another. This ensures
  * that pointers of the data @p to_data can be safely referenced
  * by the data @p from_data
  *
- * @param from_data the data that depends of @p to_data
- * @param to_data that from wich depends @p from_data
+ * @param from_data the data that depends on @p to_data
+ * @param to_data the data on which @p from_data depends
  *
  * @return 0 in case of success or a negative number
  */
@@ -554,10 +554,10 @@ afb_data_dependency_add(
 
 ```c
 /**
- * Remove one dependency from a data to an other
+ * Removes one dependency from a data to another
  *
- * @param from_data the data that depends of @p to_data
- * @param to_data that from wich depends @p from_data
+ * @param from_data the data that depends on @p to_data
+ * @param to_data the data on which @p from_data depends
  *
  * @return 0 in case of success or a negative number
  */

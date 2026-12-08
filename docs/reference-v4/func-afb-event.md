@@ -38,8 +38,8 @@ afb_event_addref(
 
 ```c
 /**
- * Decrease the count of references to 'event'.
- * Call this function when the evenid is no more used.
+ * Decreases the count of references to 'event'.
+ * Call this function when the event is no more used.
  * It destroys the event when the reference count falls to zero.
  *
  * @param event the event

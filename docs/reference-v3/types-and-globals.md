@@ -3,16 +3,16 @@
 ## The global afbBindingRoot
 
 The global **afbBindingRoot** of type **afb_api_t** is always implicitly
-defined for bindings of version 3 or upper. It records the root api of
+defined for bindings of version 3 or upper. It records the root API of
 the binding.
 
-When the binding has a defined **afbBindingExport**,  the root api
-**afbBindingRoot** is the **afb_pi_t** relative to the api created for
+When the binding has a defined **afbBindingExport**, the root API
+**afbBindingRoot** is the **afb_pi_t** relative to the API created for
 this static description.
 
-When the binding has no defined **afbBindingExport**, the root api is
-a virtual api representing the shared object of the binding. In that case
-the name of the api is the path of the shared object. Its use is restricted
+When the binding has no defined **afbBindingExport**, the root API is
+a virtual API representing the shared object of the binding. In that case
+the name of the API is the path of the shared object. Its use is restricted
 but allows log messages.
 
 ## The global afbBindingExport
@@ -20,12 +20,12 @@ but allows log messages.
 The global **afbBindingExport** is not mandatory.
 
 If **afbBindingExport** is defined and exported, it must be of the type
-**const afb_binding_t** and must describe the *root* api of the binding.
+**const afb_binding_t** and must describe the *root* API of the binding.
 
 ## The type afb_api_t
 
-Bindings now can declare more than one api. The counter part is that
-a new handle is needed to manage apis. These handles are of the type
+Bindings can declare more than one API. The counterpart is that
+a new handle is needed to manage APIs. These handles are of the type
 **afb_api_t**.
 
 It is defined as below.
@@ -36,10 +36,10 @@ typedef struct afb_api_x3 afb_api_t;
 
 ## The type afb_binding_t
 
-The main structure, of type **afb_binding_t**, for describing the binding
+The main structure of type **afb_binding_t**, for describing the binding,
 must be exported under the name **afbBindingExport**.
 
-This structure is defined as below.
+This structure is defined as below:
 
 ```c
 typedef struct afb_binding_v3 afb_binding_t;
@@ -59,7 +59,7 @@ struct afb_binding_v3
 	/** textual specification of the binding, can be NULL */
 	const char *specification;
 
-	/** some info about the api, can be NULL */
+	/** some info about the API, can be NULL */
 	const char *info;
 
 	/** array of descriptions of verbs terminated by a NULL name, can be NULL */
@@ -83,7 +83,7 @@ struct afb_binding_v3
 	/** space separated list of required class(es) */
 	const char *require_class;
 
-	/** space separated list of required API(es) */
+	/** space separated list of required API(s) */
 	const char *require_api;
 
 	/** avoids concurrent requests to verbs */
@@ -142,9 +142,9 @@ The **session** flags is one of the constant defined below:
 | AFB_SESSION_REFRESH    | Implies a token refresh
 | AFB_SESSION_CLOSE      | Implies closing the session after request processed
 
-The LOA (Level Of Assurance) is set, by binding api, using the function **afb_req_session_set_LOA**.
+The LOA (Level Of Assurance) is set, by binding API, using the function **afb_req_session_set_LOA**.
 
-The session can be closed, by binding api, using the function **afb_req_session_close**.
+The session can be closed, by binding API, using the function **afb_req_session_close**.
 
 ## The types afb_auth_t and afb_auth_type_t
 
@@ -167,7 +167,7 @@ struct afb_auth
 		/** text when @ref type == @ref afb_auth_Permission */
 		const char *text;
 
-		/** level of assurancy when @ref type ==  @ref afb_auth_LOA */
+		/** level of assurance when @ref type ==  @ref afb_auth_LOA */
 		unsigned loa;
 
 		/** first child when @ref type in { @ref afb_auth_Or, @ref afb_auth_And, @ref afb_auth_Not } */
@@ -180,7 +180,7 @@ struct afb_auth
 
 ```
 
-The possible values for **type** is defined here:
+The possible values for **type** are defined here:
 
 ```c
 typedef enum afb_auth_type afb_auth_type_t;

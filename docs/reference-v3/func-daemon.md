@@ -1,8 +1,7 @@
-Functions of class **afb_daemon**
-============================
+# Functions of class **afb_daemon**
 
-All the functions of the class **afb_daemon** use the default api.
-This are internally aliased to the corresponding function of class afb_api_t.
+All the functions of the class **afb_daemon** use the default API.
+These are internally aliased to the corresponding function of class afb_api_t.
 
 ```c
 /**
@@ -21,7 +20,7 @@ struct sd_bus *afb_daemon_get_user_bus();
 struct sd_bus *afb_daemon_get_system_bus();
 
 /**
- * Broadcasts widely the event of 'name' with the data 'object'.
+ * Widely broadcasts the event of 'name' with the data 'object'.
  * 'object' can be NULL.
  *
  * For convenience, the function calls 'json_object_put' for 'object'.
@@ -49,7 +48,7 @@ afb_event_t afb_daemon_make_event(
 /**
  * @deprecated use bindings version 3
  *
- * Send a message described by 'fmt' and following parameters
+ * Sends a message described by 'fmt' and following parameters
  * to the journal for the verbosity 'level'.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
@@ -76,7 +75,7 @@ void afb_daemon_verbose(
 /**
  * @deprecated use bindings version 3
  *
- * Get the root directory file descriptor. This file descriptor can
+ * Gets the root directory file descriptor. This file descriptor can
  * be used with functions 'openat', 'fstatat', ...
  *
  * Returns the file descriptor or -1 in case of error.
@@ -95,14 +94,14 @@ int afb_daemon_rootdir_open_locale(
 			const char *locale);
 
 /**
- * Queue the job defined by 'callback' and 'argument' for being executed asynchronously
+ * Queues the job defined by 'callback' and 'argument' for being executed asynchronously
  * in this thread (later) or in an other thread.
  * If 'group' is not NUL, the jobs queued with a same value (as the pointer value 'group')
  * are executed in sequence in the order of there submission.
  * If 'timeout' is not 0, it represent the maximum execution time for the job in seconds.
  * At first, the job is called with 0 as signum and the given argument.
  * The job is executed with the monitoring of its time and some signals like SIGSEGV and
- * SIGFPE. When a such signal is catched, the job is terminated and reexecuted but with
+ * SIGFPE. When a such signal is caught, the job is terminated and re-executed but with
  * signum being the signal number (SIGALRM when timeout expired).
  *
  * Returns 0 in case of success or -1 in case of error.
@@ -114,8 +113,8 @@ int afb_daemon_queue_job(
 			int timeout);
 
 /**
- * Tells that it requires the API of "name" to exist
- * and if 'initialized' is not null to be initialized.
+ * Tells that it requires the API "name" to exist
+ * and if 'initialized' is not NULL to be initialized.
  * Calling this function is only allowed within init.
  *
  * Returns 0 in case of success or -1 in case of error.
@@ -125,7 +124,7 @@ int afb_daemon_require_api(
 			int initialized);
 
 /**
- * Create an aliased name 'as_name' for the api 'name'.
+ * Creates an aliased name 'as_name' for the API 'name'.
  * Calling this function is only allowed within preinit.
  *
  * Returns 0 in case of success or -1 in case of error.
@@ -133,7 +132,7 @@ int afb_daemon_require_api(
 int afb_daemon_add_alias(const char *name, const char *as_name);
 
 /**
- * Creates a new api of name 'api' with brief 'info'.
+ * Creates a new API of name 'api' with brief 'info'.
  *
  * Returns 0 in case of success or -1 in case of error.
  */
@@ -144,3 +143,4 @@ int afb_daemon_new_api(
 			int (*preinit)(void*, struct afb_api_x3 *),
 			void *closure);
 ```
+

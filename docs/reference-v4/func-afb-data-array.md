@@ -6,7 +6,7 @@
 
 ```c
 /**
- * Increase the count of references of the array 'array'
+ * Increases the count of references of the array 'array'
  * that has 'count' data.
  *
  * @param count the count of data in the array
@@ -23,10 +23,10 @@ afb_data_array_addref(
 
 ```c
 /**
- * Decrease the count of references of the array 'array'
+ * Decreases the count of references of the array 'array'
  * that has 'count' data.
  *
- * Call this function when the data is no more used.
+ * Calls this function when the data is no more used.
  * It destroys the data when the reference count falls to zero.
  *
  * @param count the count of data in the array
@@ -43,10 +43,10 @@ afb_data_array_unref(
 
 ```c
 /**
- * Get a new instances of items of 'array_data' converted to the
+ * Gets a new instance of items of 'array_data' converted to the
  * corresponding types of 'array_type'
  *
- * If a data are returned (no error case), they MUST be released
+ * If data are returned (no error case), they MUST be released
  * using afb_data_unref.
  *
  * @param count        count of items in the arrays

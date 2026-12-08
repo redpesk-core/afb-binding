@@ -165,8 +165,8 @@ afb_req_unref(
 
 ```c
 /**
- * Send associated to 'req' a message described by 'fmt' and its 'args'
- * to the journal for the verbosity 'level'.
+ * Sends a message with verbosity 'level' to the journal. The message is associated to 'req'
+ * and described by 'fmt' and its 'args'.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
  * (see macros __FILE__, __LINE__ and __func__).
@@ -207,8 +207,8 @@ afb_req_vverbose(
 
 ```c
 /**
- * Send associated to 'req' a message described by 'fmt' and following parameters
- * to the journal for the verbosity 'level'.
+ * Sends a message with verbosity 'level' to the journal. The message is associated to 'req'
+ * and described by 'fmt' following parameters.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
  * (see macros __FILE__, __LINE__ and __func__).
@@ -255,7 +255,7 @@ afb_req_verbose(
  * 'afb_req_context_set', return that value where 'ptrval' points.
  *
  * Otherwise, call the initialization callback 'initcb' with the given 'closure'
- * to initialize the value. The callback 'initcb' must initialiaze the 3 data
+ * to initialize the value. The callback 'initcb' must initialize the 3 data
  * whose pointers are given: value, freecb and freeclo, as for the function
  * 'afb_req_context_set'.
  *
@@ -266,7 +266,7 @@ afb_req_verbose(
  *
  * @param req the request
  * @param ptrval if not zero the value of the context is returned where pointed
- * @param initcb the initialisation function or NULL
+ * @param initcb the initialization function or NULL
  * @param closure the closure to the creation function
  *
  * @return 0 if context was set, 1 if context has been created, a negative value on error
@@ -460,10 +460,10 @@ afb_req_check_permission(
 
 ```c
 /**
- * Get informations about the client of the
+ * Get information about the client of the
  * request 'req'.
  *
- * Returns an object with client informations:
+ * Returns an object with client information:
  *  {
  *    "pid": int, "uid": int, "gid": int,
  *    "label": string, "id": string, "user": string,
@@ -615,12 +615,12 @@ afb_req_subcall(
 /**
  * Makes a call to the method of name 'api' / 'verb' with the parameters 'params'.
  * This call is made in the context of the request 'req'.
- * This call is synchronous, it waits untill completion of the request.
+ * This call is synchronous, it waits until completion of the request.
  * It returns 0 on success or a negative value on error answer.
  *
  * At call, the value pointed by nreplies must be the count of data
  * of the array replies. The values in replies are not used at call and
- * can be anything of anyvalue, the caller does not care or use it.
+ * can be anything of any value, the caller does not care or use it.
  *
  * NOTE: For convenience, the function calls 'afb_data_array_unref' for items of
  * 'params'. Thus, in the case where some data of 'params' should remain
@@ -668,7 +668,7 @@ afb_req_subcall_sync(
 ```c
 /**
  * Get a specialized interface for the request 'req'. The nature of the
- * interface is givent by its 'itfid'.
+ * interface is given by its 'itfid'.
  *
  * @since 4.0.3
  * @since AFB_BINDING_X4R1_ITF_REVISION == 3
@@ -692,7 +692,7 @@ afb_req_get_interface_by_id(
 ```c
 /**
  * Get a specialized interface for the request 'req'. The nature of the
- * interface is givent by its 'name'.
+ * interface is given by its 'name'.
  *
  * @since 4.0.3
  * @since AFB_BINDING_X4R1_ITF_REVISION == 3

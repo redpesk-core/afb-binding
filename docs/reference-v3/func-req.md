@@ -1,7 +1,6 @@
-Functions of class **afb_req**
-============================
+# Functions of class **afb_req**
 
-## General function
+## General functions
 
 ### afb_req_is_valid
 
@@ -21,11 +20,11 @@ int afb_req_is_valid(
 
 ```c
 /**
- * Retrieves the api that serves the request
+ * Retrieves the API that serves the request
  *
- * @param req the request whose serving api is queried
+ * @param req the request whose serving API is queried
  *
- * @return the api serving the request
+ * @return the API serving the request
  */
 afb_api_t afb_req_get_api(
 			afb_req_t req);
@@ -50,11 +49,11 @@ void *afb_req_get_vcbdata(
 
 ```c
 /**
- * Retrieve the name of the called api.
+ * Retrieves the name of the called API.
  *
  * @param req the request
  *
- * @return the name of the called api
+ * @return the name of the called API
  *
  * @see afb_api_new_api
  * @see afb_api_add_alias
@@ -67,7 +66,7 @@ const char *afb_req_get_called_api(
 
 ```c
 /**
- * Retrieve the name of the called verb
+ * Retrieves the name of the called verb
  *
  * @param req the request
  *
@@ -95,7 +94,7 @@ afb_req_t *afb_req_addref(
 
 ```c
 /**
- * Decrement the count of references of 'req'.
+ * Decrements the count of references of 'req'.
  *
  * @param req the request
  */
@@ -125,7 +124,7 @@ void afb_req_unref(
  *      INFO              6        Informational
  *      DEBUG             7        Debug-level messages
  *
- * @return 0 if not required or a value not null if required
+ * @return 0 if not required or a not NULL value if required
  *
  * @see syslog
  */
@@ -138,8 +137,8 @@ int afb_req_wants_log_level(
 
 ```c
 /**
- * Send associated to 'req' a message described by 'fmt' and its 'args'
- * to the journal for the verbosity 'level'.
+ * Sends a message with verbosity 'level' to the journal. The message is associated to 'req'
+ * and described by 'fmt' and its 'args'.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
  * (see macros __FILE__, __LINE__ and __func__).
@@ -178,8 +177,8 @@ void afb_req_vverbose(
 
 ```c
 /**
- * Send associated to 'req' a message described by 'fmt' and following parameters
- * to the journal for the verbosity 'level'.
+ * Sends a message with verbosity 'level' to the journal. The message is associated to 'req'
+ * and described by 'fmt' following parameters.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
  * (see macros __FILE__, __LINE__ and __func__).
@@ -219,7 +218,7 @@ void afb_req_verbose(
 
 ```c
 /**
- * Gets from the request 'req' the argument of 'name'.
+ * Gets the argument of 'name' from the request 'req'.
  *
  * Returns a PLAIN structure of type 'struct afb_arg'.
  *
@@ -250,8 +249,8 @@ struct afb_arg afb_req_get(
 
 ```c
 /**
- * Gets from the request 'req' the string value of the argument of 'name'.
- * Returns NULL if when there is no argument of 'name'.
+ * Gets the string value of the argument of 'name' from the request 'req'.
+ * Returns NULL if there is no argument of 'name'.
  * Returns the value of the argument of 'name' otherwise.
  *
  * Shortcut for: afb_req_get(req, name).value
@@ -273,7 +272,7 @@ const char *afb_req_value(
 
 ```c
 /**
- * Gets from the request 'req' the path for file attached to the argument of 'name'.
+ * Gets the path for file attached to the argument of 'name' from the request 'req'.
  * Returns NULL if when there is no argument of 'name' or when there is no file.
  * Returns the path of the argument of 'name' otherwise.
  *
@@ -296,7 +295,7 @@ const char *afb_req_path(
 
 ```c
 /**
- * Gets from the request 'req' the json object hashing the arguments.
+ * Gets the json object hashing the arguments from the request 'req'.
  *
  * The returned object must not be released using 'json_object_put'.
  *
@@ -334,7 +333,7 @@ These functions are now implemented as the following macros:
  * Sends a reply to the request 'req'.
  *
  * The status of the reply is set to 'error' (that must be NULL on success).
- * Its send the object 'obj' (can be NULL) with an
+ * It sends the object 'obj' (can be NULL) with an
  * informational comment 'info (can also be NULL).
  *
  * For convenience, the function calls 'json_object_put' for 'obj'.
@@ -354,35 +353,6 @@ void afb_req_reply(
 			struct json_object *obj,
 			const char *error,
 			const char *info);
-```
-
-### afb_req_reply_v
-
-```c
-/**
- * Same as 'afb_req_reply_f' but the arguments to the format 'info'
- * are given as a variable argument list instance.
- *
- * For convenience, the function calls 'json_object_put' for 'obj'.
- * Thus, in the case where 'obj' should remain available after
- * the function returns, the function 'json_object_get' shall be used.
- *
- * @param req the request
- * @param obj the replied object or NULL
- * @param error the error message if it is a reply error or NULL
- * @param info an informative text containing a format as for vprintf
- * @param args the va_list of arguments to the format as for vprintf
- *
- * @see afb_req_reply
- * @see afb_req_reply_f
- * @see vprintf
- */
-void afb_req_reply_v(
-			afb_req_t req,
-			struct json_object *obj,
-			const char *error,
-			const char *info,
-			va_list args);
 ```
 
 ### afb_req_reply_f
@@ -414,9 +384,36 @@ void afb_req_reply_f(
 			...);
 ```
 
+### afb_req_reply_v
+
+```c
+/**
+ * Same as 'afb_req_reply_f' but the arguments to the format 'info'
+ * are given as a variable argument list instance.
+ *
+ * For convenience, the function calls 'json_object_put' for 'obj'.
+ * Thus, in the case where 'obj' should remain available after
+ * the function returns, the function 'json_object_get' shall be used.
+ *
+ * @param req the request
+ * @param obj the replied object or NULL
+ * @param error the error message if it is a reply error or NULL
+ * @param info an informative text containing a format as for vprintf
+ * @param args the va_list of arguments to the format as for vprintf
+ *
+ * @see afb_req_reply
+ * @see afb_req_reply_f
+ * @see vprintf
+ */
+void afb_req_reply_v(
+			afb_req_t req,
+			struct json_object *obj,
+			const char *error,
+			const char *info,
+			va_list args);
+```
+
 ## Subcall functions
-
-
 
 ### afb_req_subcall
 
@@ -440,7 +437,7 @@ void afb_req_reply_f(
  * callback returns. So, it is wrong to call *json_object_put* in the callback.
  *
  * @param req      The request
- * @param api      The api name of the method to call
+ * @param api      The API name of the method to call
  * @param verb     The verb name of the method to call
  * @param args     The arguments to pass to the method
  * @param flags    The bit field of flags for the subcall as defined by @ref afb_req_subcall_flags_t
@@ -487,9 +484,9 @@ void afb_req_subcall(
 
 ```c
 /**
- * Makes a call to the method of name 'api' / 'verb' with the object 'args'.
+ * Makes a call to the method named 'api'/'verb' with the object 'args'.
  * This call is made in the context of the request 'req'.
- * This call is synchronous, it waits untill completion of the request.
+ * This call is synchronous, it waits until completion of the request.
  * It returns 0 on success or a negative value on error answer.
  *
  * For convenience, the function calls 'json_object_put' for 'args'.
@@ -501,7 +498,7 @@ void afb_req_subcall(
  *  - 'afb_req_subcall' that doesn't keep request alive automatically.
  *
  * @param req      The request
- * @param api      The api name of the method to call
+ * @param api      The API name of the method to call
  * @param verb     The verb name of the method to call
  * @param args     The arguments to pass to the method
  * @param flags    The bit field of flags for the subcall as defined by @ref afb_req_subcall_flags
@@ -528,8 +525,7 @@ int afb_req_subcall_sync(
 
 ```c
 /**
- * Establishes for the client link identified by 'req' a subscription
- * to the 'event'.
+ * Establishes a subscription to the 'event' for the client link identified by 'req'.
  *
  * Establishing subscription MUST be called BEFORE replying to the request.
  *
@@ -569,7 +565,7 @@ int afb_req_unsubscribe(
 
 ```c
 /**
- * Manage the pointer stored by the binding for the client session of 'req'.
+ * Manages the pointer stored by the binding for the client session of 'req'.
  *
  * If no previous pointer is stored or if 'replace' is not zero, a new value
  * is generated using the function 'create_context' called with the 'closure'.
@@ -620,7 +616,7 @@ void *afb_req_context_get(
 /**
  * Stores for the binding the pointer 'context' to the session of 'req'.
  * The function 'free_context' will be called when the session is closed
- * or if binding stores an other pointer.
+ * or if binding stores another pointer.
  *
  * Shortcut for: afb_req_context(req, 1, NULL, free_context, context)
  *
@@ -655,7 +651,7 @@ void afb_req_context_clear(
 ```c
 /**
  * Closes the session associated with 'req'
- * and delete all associated contexts.
+ * and deletes all associated contexts.
  *
  * @param req the request
  */
@@ -704,13 +700,13 @@ int afb_req_has_permission(
 
 ```c
 /**
- * Get the application identifier of the client application for the
+ * Gets the application identifier of the client application for the
  * request 'req'.
  *
  * Returns the application identifier or NULL when the application
  * can not be identified.
  *
- * The returned value if not NULL must be freed by the caller
+ * The returned value, if not NULL, must be freed by the caller
  *
  * @param req the request
  *
@@ -740,10 +736,10 @@ int afb_req_get_uid(
 
 ```c
 /**
- * Get informations about the client of the
+ * Get information about the client of the
  * request 'req'.
  *
- * Returns an object with client informations:
+ * Returns an object with client information:
  *  {
  *    "pid": int, "uid": int, "gid": int,
  *    "label": string, "id": string, "user": string,
@@ -769,7 +765,7 @@ struct json_object *afb_req_get_client_info(
 /**
  * @deprecated use @ref afb_req_subcall
  *
- * Makes a call to the method of name 'api' / 'verb' with the object 'args'.
+ * Makes a call to the method of name 'api'/'verb' with the object 'args'.
  * This call is made in the context of the request 'req'.
  * On completion, the function 'callback' is invoked with the
  * 'closure' given at call and two other parameters: 'iserror' and 'result'.
@@ -810,7 +806,7 @@ void afb_req_subcall_legacy(
 /**
  * @deprecated use @ref afb_req_subcall_sync
  *
- * Makes a call to the method of name 'api' / 'verb' with the object 'args'.
+ * Makes a call to the method of name 'api'/'verb' with the object 'args'.
  * This call is made in the context of the request 'req'.
  * This call is synchronous, it waits until completion of the request.
  * It returns 0 on success or a negative value on error answer.
@@ -822,7 +818,7 @@ void afb_req_subcall_legacy(
  * the function returns, the function 'json_object_get' shall be used.
  *
  * @param req the request
- * @param api the name of the api to call
+ * @param api the name of the API to call
  * @param verb the name of the verb to call
  * @param args the arguments of the call as a JSON object
  * @param result the pointer to the JSON object pointer that will receive the result

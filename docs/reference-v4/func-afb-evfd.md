@@ -6,12 +6,12 @@
 
 ```c
 /**
- * Creates a callback for handling asynchronousely the events associated with
+ * Creates a callback for asynchronously handling the events associated with
  * the file descriptor 'fd'.
  *
  * @param efd pointer to receive the created evfd result
  * @param fd  the file descriptor to be handled
- * @param events the events for triggerring callbacks (see epoll_ctl)
+ * @param events the events for triggering callbacks (see epoll_ctl)
  * @param handler the callback handler
  * @param closure the closure for the handler
  * @param autounref boolean, if not null the evfd if automatically unreferenced at close
@@ -52,7 +52,7 @@ afb_evfd_addref(
 ```c
 /**
  * Remove one reference to the evfd object 'efd' and
- * destroys the object if not more referenced
+ * destroys the object if not referenced anymore
  *
  * @param efd the object to unreference
  */

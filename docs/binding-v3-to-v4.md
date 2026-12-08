@@ -1,22 +1,11 @@
-# Binding v3 to v4
+# Binding V3 to V4
 
-> **Author: **: Valentin Lefebvre <valentin.lefebvre@iot.bzh>
-> **date**: 2022, june 8th
+This documentations will describe the changes needed for upgrading a V3 binding to a V4 binding.
+To see a former document about V4 migration which compares all `afb_*` functions between V3 and V4 bindings, please follow this [link](http://git.ovh.iot/redpesk/redpesk-core/afb-binding/-/blob/master-next/migration-to-binding-v4.md).
 
-This documentations will touch on change to proceed for upgrade a binding written in V3 to a binding written V4.
-To see a former document about v4 migration which compares all `afb_*` functions between v3 and v4 bindings, please follow this [link](http://git.ovh.iot/redpesk/redpesk-core/afb-binding/-/blob/master-next/migration-to-binding-v4.md).
+## Entry point
 
-## Summary
-
-[1. Entry point](#1-entry-point)
-[2. verbs](#2-verbs)
-[3. config file](#3-configuration-file)
-[4. plugins](#4-plugins)
-[5. afb functions](#5-afb-functions)
-
-## 1. Entry point
-
-### a) structure definition
+### structure definition
 
 - **---V3---**
 
@@ -41,7 +30,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
 
 - **---V4---**
 
-    In V4 you will lose *init* and *preinit* section. Instead You will inform about a *controller* handler which will take care about the init and preinit !
+    In V4 *init* and *preinit* sections disappear. Instead you have to declare a *controller* handler which will take care of the init and preinit.
 
     ```c
     /**
@@ -62,7 +51,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
     };
     ```
 
-### b) main functions
+### main functions
 
 - **---V3---**
 
@@ -84,7 +73,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
 
 - **---V4---**
 
-    The new main handler will be called multiple time. Each time `ctlid` will show you in which process you are (Pre init, init, etc...)
+    The new main handler will be called multiple times. Each time `ctlid` will tell in which process you are (Pre init, init, etc...)
 
     ```c
     /**
@@ -139,9 +128,9 @@ To see a former document about v4 migration which compares all `afb_*` functions
     }
     ```
 
-## 2. Verbs
+## Verbs
 
-### a) vers handler
+### verb handler
 
 - **---V3---**
 
@@ -188,7 +177,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
 
 - **---V4---**
 
-    Verbs are now declared with the request folowing by data like a c-standard main
+    Verbs are now declared with the request followed by data like a C standard main
 
     ```c
     /**
@@ -235,11 +224,11 @@ To see a former document about v4 migration which compares all `afb_*` functions
     };
     ```
 
-### b) Get arguments
+### get arguments
 
 - **---V3---**
 
-    In V3 argument can be found directly in JSON in the request structure:
+    In V3, arguments can be found directly in JSON in the request structure:
 
     ```c
     // get arguments
@@ -250,7 +239,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
 
 - **---V4---**
 
-    In V4 you will get verbs arguments at *function arguments*. In *afb_data_t* type. You can then convert in JSON in case of arguments staying in JSON format.
+    In V4 you will get verbs arguments at *function arguments* in *afb_data_t* type. You can then convert in JSON in case of arguments staying in JSON format.
 
     ```c
     // Get data
@@ -269,7 +258,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
     ...
     ```
 
-### c) push response
+### push response
 
 - **---V3---**
 
@@ -282,7 +271,7 @@ To see a former document about v4 migration which compares all `afb_*` functions
 
 - **---V4---**
 
-    In this new version, you should create an *afb_data_t*
+    In this new version, you have to create an *afb_data_t*
 
     ```c
     // Exemple with info verb for JSON:
@@ -293,15 +282,15 @@ To see a former document about v4 migration which compares all `afb_*` functions
     afb_req_reply(request, STATUS_ERROR, 1, &reply);
     ```
 
-## 3. configuration file
+## configuration file
 
 - **---V3---**
 
-    In this version, json configuration file would be get via **lib controller** with a specific path and a specific middle-name...
+    In this version, JSON configuration file would be get via **lib controller** with a specific path and a specific middle-name.
 
 - **---V4---**
 
-    With this new version, config file will be give in the command line **afb-binding**
+    With this new version, config file will be given in the command line **afb-binding**.
 
     ```bash
     afb-binder --binding=${BINDING_PATH}/lib/afb-ble-binding.so:${BINDING_PLUGIN_PATH}/plugin/ciss-bosh-ble-plugin.json
@@ -330,16 +319,17 @@ To see a former document about v4 migration which compares all `afb_*` functions
         }
     ```
 
-## 4. plugins
+## Plugins
 
 - **---V3---**
-    Plugins was deals with **lib controllers**
+    
+    Plugins are handled by **lib controllers**.
 
 - **---V4---**
 
-    Now plugins should be deals with new functions of libhelpers. Sources can be found at **afb-libhelpers** repo in **afb-plugin-helpers.c**
+    Now plugins should be handled by new functions of libhelpers. Sources can be found at **afb-libhelpers** repo in **afb-plugin-helpers.c**.
 
-Here is an example of how to load a plugin thanks a config JSON file. We will load the plugin **ciss-bosh-ble-sensor.so** and call one of this public function **catch_data()**
+Here is an example of how to load a plugin thanks to a JSON config file. We will load the plugin **ciss-bosh-ble-sensor.so** and call one of this public function **catch_data()**.
 
 1. config file JSON
    ```bash
@@ -386,12 +376,14 @@ Here is an example of how to load a plugin thanks a config JSON file. We will lo
     ret = callback();
     ```
 
-## 5. afb functions
+## afb functions
 
-### a) timers
+### timers
 
 - **---V3---**
-    In V3 timers event can be used with function **TimerEvtStart** and **TimerEvtStop**
+
+    In V3 timers event can be handled with functions **TimerEvtStart** and **TimerEvtStop**.
 
 - **---V4---**
-    Both these function don't exist anymore : use **afb_timer_create** instead :  [doc](http://redpesk-doc-internal.lorient.iot/docs/en/master/developer-guides/reference-v4/func-afb-timer.html).
+
+    V3 functions don't exist anymore. Instead use **afb_timer_create** as described [here](http://redpesk-doc-internal.lorient.iot/docs/en/master/developer-guides/reference-v4/func-afb-timer.html).

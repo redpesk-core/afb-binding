@@ -3,21 +3,21 @@
 ## Forewords
 
 AFB bindings are dynamically loaded libraries. It may be strange
-for application developpers that usually create programs running
-standalone but it has advantages.
+for application developers that usually create programs running
+standalone but this method has advantages.
 
 One of the most important advantage is that the composition of
-the system is decided from an external design. It allows to run
+the system is decided from an external design. It allows running
 several bindings in the same process for efficiency. It also
-allows to run bindings in the context of different programs.
+allows running bindings in the context of different programs.
 
 ## Sample binding: tuto-1
 
-Tuto-1 simply defines a service of name "tuto-1" with one
-callable endpoint named "hello" that reply "Hello ME!" when
+Tuto-1 simply defines a service named "tuto-1" with one
+callable endpoint named "hello" that replies "Hello ME!" when
 queried with argument string "ME".
 
-This is the code of the binding **tutorials/v4/tuto-1.c**:
+Here is the code of the binding **tutorials/v4/tuto-1.c**:
 
 ```c
   1 /*
@@ -76,7 +76,7 @@ Compiling:
 gcc -fPIC -shared tuto-1.c -o tuto-1.so $(pkg-config --cflags-only-I afb-binding)
 ```
 
-> Note: the variable environment variable PKG_CONFIG_PATH might be
+> Note: the environment variable PKG_CONFIG_PATH may have to be
 > tuned to get **pkg-config** working properly
 
 Running it (with the binder afb-binder):
@@ -85,7 +85,7 @@ Running it (with the binder afb-binder):
 afb-binder --binding ./tuto-1.so --port 3333
 ```
 
-At this point, afb-binder has started, it loaded the binding tuto-1.so and is now
+At this point, afb-binder has started, it has loaded the binding tuto-1.so and is now
 listening at localhost on the port 3333.
 
 Testing using **curl**:
@@ -124,7 +124,7 @@ ON-REPLY 1:tuto-1/hello: OK
 
 This shows basic things:
 
-- The include to get for creating a binding
+- The file to include when creating a binding
 - How to declare the API offered by the binding
 - How to handle requests made to the binding
 
@@ -141,7 +141,7 @@ You must define the version of ***binding*** that you are using.
 This is done line 9 where we define that this is the version 4.
 
 If you don't define it, an error is reported and the compilation aborts.
-Note that this define is sometime done outside of the source file,
+Note that this define is sometimes done outside of the source file,
 either in a common header or using the option -D of C compilers/preprocessors.
 
 To include **afb-binding.h** successfully, the include search path
@@ -156,8 +156,8 @@ pkg-config --cflags-only-I afb-binding
 
 > Note for **C++** developers:
 >
-> The ***binder*** currently expose a **DRAFT** version of **C++** api.
-> To get it include the file <**afb/afb-binding**> (without **.h**).
+> The ***binder*** currently exposes a **DRAFT** version of **C++** api.
+> To get it, include the file <**afb/afb-binding**> (without **.h**).
 
 
 ### Declaring the API of the binding
@@ -186,17 +186,17 @@ The structure **afbBindingExport** actually tells that:
 - the array of verbs is the above defined one
 
 The exported list of verb is specified by an array of structures of
-type **afb_verb_t**, each describing a verb, ended with a verb NULL (line 42).
+type **afb_verb_t**, each describing a verb, ended with the verb NULL (line 42).
 
 The only defined verb here (line 41) is named **hello** (field **.verb**)
-and the function that handle the related request is **hello**
+and the function that handles the related request is **hello**
 (field **.callback**).
 
 ### Handling binder's requests
 
 When the ***binder*** receives a request for the verb **hello** of
-of the api **tuto-1**, it invoke the callback **hello** of the **binding**
-with the argument **req** that handles the client request.
+of the api **tuto-1**, it invokes the callback **hello** of the **binding**
+with the argument **req** that carries the client request.
 
 ```c
  12 void hello(afb_req_t req, unsigned nparams, afb_data_t const *params)

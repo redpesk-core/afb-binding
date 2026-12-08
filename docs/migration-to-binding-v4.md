@@ -1,5 +1,4 @@
-Migration to bindings v4
-========================
+# Migration to bindings v4
 
 * Version 1, Monday 4 May 2020
 
@@ -17,24 +16,23 @@ Migration to bindings v4
 At this state of the document, anything here is
 PROPOSAL and subject to discussions
 
-Introduction
-------------
+## Introduction
 
 The already existing micro-service framework afb-binding was
 improved during year 2020 in order to solve some existing problems
-reveled by usage. This work introduced the fourth version of the
+revealed by usage. This work introduced the fourth version of the
 afb-binding API also called binding v4.
 
 The main reason for shifting from v3 to v4 is the poor performances
 measured when using JSON encoding that is mandatory in v3.
 
 These poor performances can be fighten by using an other
-library for JSON, a library that would enforce the serialisation
+library for JSON, a library that would enforce the serialization
 instead of the internal data manipulation. A quick study
 showed that the main cause would remain and that JSON encoding
 is a flaw, not the library used.
 
-A change of serialisation format, for a more efficient one, like CBOR,
+A change of serialization format, for a more efficient one, like CBOR,
 could also lead to the same situation.
 
 Solving any of the above issues with the API version 3 of bindings
@@ -46,22 +44,20 @@ version of API for bindings, the version 4.
 
 The constraints were:
 
-* No more link to JSON serialisation or internal representation
-  but be open to any internal representation or serialisation.
+* No more link to JSON serialization or internal representation
+  but be open to any internal representation or serialization.
 
 * It is accepted that existing V3/JSON client would not be fully
   able to interact with new bindings. It is also accepted that clients
   compatible with V4 might not communicate with bindings V4 that it
-  don't know because it has no way to exploit an unknown formatting
-  data.
+  doesn't know because it has no way to exploit an unknown data format.
 
 * JSON data currently used are kept for compatibility and for its
   good convenience but are seen as a JSON string by default, not as
   objects of libjson-c. The transformation to object of json-c library
   would be still possible but on request.
 
-Overview of operations
-----------------------
+## Overview of operations
 
 Clients and servers manipulates 3 kinds of items: events, requests
 and replies. The table below summarizes operations performed.
@@ -72,17 +68,17 @@ and replies. The table below summarizes operations performed.
 | request | scan   | create |
 | reply   | create | scan   |
 
-The request is adressed to a destination designated by the pair API
+The request is addressed to a destination designated by the pair API
 and VERB.
 
-The reply is adressed to the caller and includes from the beginning
+The reply is addressed to the caller and includes from the beginning
 a status, indicating whether it is a success or an error and a
 companion string named info. Having a synthetic OK versus KO status
 companion of the reply is probably needed but because the new version
 of API changes how data are handled, it is a valid question to ask
 if the string error and info are to be kept as is, as aside of the
 answer, or if it should be managed by the implementers as part of the
-transmited data.
+transmitted data.
 
 At the end, the binder that is in charge of transmitting data could
 do it using only 2 operations easy to abstract: serialization and
@@ -106,12 +102,11 @@ That flow is already mostly in place except that the
 binder, not the binding, serializes and deserializes the flow for the
 most common type of data, the predefined data types.
 
-For the application specific data types, the binder invoque
+For the application specific data types, the binder invokes
 application code to serialize and deserialize the data flow on need.
 
 
-Data model for bindings V4
---------------------------
+## Data model for bindings V4
 
 ### Type of data
 
@@ -146,7 +141,7 @@ by the binder.
 
 The received data is always read only. It has a type.
 
-The scanner request access to read only buffer. The binder
+The scanner requests access to read only buffer. The binder
 can deliver the buffer by pieces.
 
 ### Question about streaming
@@ -158,13 +153,12 @@ Should the framework handle it? If no, what is the limit?
 
 The current specification expects that when data is really big,
 the application must slice it. There is no enforced limit, but
-developpers and architects in charge of defining working system
+developers and architects in charge of defining working system
 must handle the question because the version 4 of afb-binding is not
 providing a streaming API.
 
 
-Evolutions of the API
----------------------
+## Evolutions of the API
 
 The shift to binding V4 will bring new things. Some are enforced
 by the need. Some could be discussed.
@@ -172,7 +166,7 @@ by the need. Some could be discussed.
 Needed:
 
 * registration / management of types of payload
-  + versionning?
+  + versioning?
 
 * buffer creation and scanning
 
@@ -180,8 +174,7 @@ Optional:
 
 * new interface for managing sessions
 
-Comparisons between V3 and V4
------------------------------
+## Comparisons between V3 and V4
 
 ### Comparison of afb\_binding\_t
 
@@ -236,10 +229,10 @@ Are the same, that's all.
 
 | v3                              | V4                            | comment   |
 |:-------------------------------:|:-----------------------------:|:----------|
-| afb\_api\_name                  | afb\_api\_name                | kept, but not more a macro |
-| afb\_api\_get\_userdata         | afb\_api\_get\_userdata       | kept, but not more a macro |
-| afb\_api\_set\_userdata         | afb\_api\_set\_userdata       | kept, but not more a macro |
-| afb\_api\_logmask               | afb\_api\_logmask             | kept, but not more a macro |
+| afb\_api\_name                  | afb\_api\_name                | kept, but not a macro anymore |
+| afb\_api\_get\_userdata         | afb\_api\_get\_userdata       | kept, but not a macro anymore |
+| afb\_api\_set\_userdata         | afb\_api\_set\_userdata       | kept, but not a macro anymore |
+| afb\_api\_logmask               | afb\_api\_logmask             | kept, but not a macro anymore |
 | afb\_api\_wants\_log\_level     | afb\_api\_wants\_log\_level   | unchanged |
 | afb\_api\_vverbose              | afb\_api\_vverbose            | unchanged |
 | afb\_api\_verbose               | afb\_api\_verbose             | unchanged |
@@ -346,9 +339,9 @@ Are the same, that's all.
 | afb\_req\_get\_userdata   | new       |
 | afb\_req\_set\_userdata   | new       |
 
-### Standardisation of error codes
+### Standardization of error codes
 
-Replies of requests in V4 include an integer status. That integer status is meant
+Replies to requests in V4 include an integer status. That integer status is meant
 to either be an error code or a short answer. By convention negative values are for
 errors and positives or null values are for short answers.
 
@@ -373,14 +366,14 @@ The predefined error code are:
 | AFB\_ERRNO\_UNKNOWN\_API        | 404 (NOT FOUND)             |        | Invoked API does not exist      |
 | AFB\_ERRNO\_UNKNOWN\_VERB       | 404 (NOT FOUND)             |        | Invoked verb does not exit      |
 | AFB\_ERRNO\_NOT\_AVAILABLE      | 501 (NOT IMPLEMENTED)       | yes    | The service is not available    |
-| AFB\_ERRNO\_UNAUTHORIZED        | 401 (UNAUTHORIZED)          | yes    | The client miss authorization   |
+| AFB\_ERRNO\_UNAUTHORIZED        | 401 (UNAUTHORIZED)          | yes    | The client misses authorization   |
 | AFB\_ERRNO\_INVALID\_TOKEN      | 401 (UNAUTHORIZED)          |        | The client has an invalid token |
 | AFB\_ERRNO\_FORBIDDEN           | 402 (FORBIDDEN)             | yes    | The client has not the permission to perform the action |
-| AFB\_ERRNO\_INSUFFICIENT\_SCOPE | 402 (FORBIDDEN)             | yes    | The scope associated to the client's token is insuficient |
+| AFB\_ERRNO\_INSUFFICIENT\_SCOPE | 402 (FORBIDDEN)             | yes    | The scope associated to the client's token is insufficient |
 | AFB\_ERRNO\_BAD\_API\_STATE     | 402 (FORBIDDEN)             | yes    | The called API is not ready     |
 | AFB\_ERRNO\_NO\_REPLY           |                             |        | The service did not reply       |
 | AFB\_ERRNO\_INVALID\_REQUEST    |                             | yes    | Some argument of the request are invalid |
-| AFB\_ERRNO\_NO\_ITEM            |                             | yes    | An item is missing, depend on the context |
+| AFB\_ERRNO\_NO\_ITEM            |                             | yes    | An item is missing, depends on the context |
 | AFB\_ERRNO\_BAD\_STATE          |                             | yes    | The current state can accept the request |
 | AFB\_ERRNO\_DISCONNECTED        |                             |        | Connection to the service is broken |
 

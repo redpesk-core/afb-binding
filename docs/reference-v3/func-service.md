@@ -1,7 +1,6 @@
-Functions of class **afb_service**
-==============================
+# Functions of class **afb_service**
 
-All the functions of the class **afb_service** use the default api.
+All the functions of the class **afb_service** use the default API.
 
 All these function are deprecated, try to use functions of class **afb_api** instead.
 
@@ -23,13 +22,13 @@ All these function are deprecated, try to use functions of class **afb_api** ins
  *  2. 'object'  a JSON object returned (can be NULL)
  *  3. 'error'   a string not NULL in case of error but NULL on success
  *  4. 'info'    a string handling some info (can be NULL)
- *  5. 'api'     the api
+ *  5. 'api'     the API
  *
- * @param api      The api name of the method to call
- * @param verb     The verb name of the method to call
- * @param args     The arguments to pass to the method
- * @param callback The to call on completion
- * @param closure  The closure to pass to the callback
+ * @param api      the API name of the method to call
+ * @param verb     the verb name of the method to call
+ * @param args     the arguments to pass to the method
+ * @param callback the to call on completion
+ * @param closure  the closure to pass to the callback
  *
  *
  * @see afb_req_subcall
@@ -62,12 +61,12 @@ void afb_service_call(
  * Thus, in the case where 'args' should remain available after
  * the function returns, the function 'json_object_get' shall be used.
  *
- * @param api      The api name of the method to call
- * @param verb     The verb name of the method to call
- * @param args     The arguments to pass to the method
- * @param object   Where to store the returned object - should call json_object_put on it - can be NULL
- * @param error    Where to store the copied returned error - should call free on it - can be NULL
- * @param info     Where to store the copied returned info - should call free on it - can be NULL
+ * @param api      the API name of the method to call
+ * @param verb     the verb name of the method to call
+ * @param args     the arguments to pass to the method
+ * @param object   where to store the returned object - should call json_object_put on it - can be NULL
+ * @param error    where to store the copied returned error - should call free on it - can be NULL
+ * @param info     where to store the copied returned info - should call free on it - can be NULL
  *
  * @returns 0 in case of success or a negative value in case of error.
  *
@@ -100,15 +99,15 @@ int afb_service_call_sync(
  * the function returns, the function 'json_object_get' shall be used.
  *
  * The 'callback' receives 3 arguments:
- *  1. 'closure' the user defined closure pointer 'closure',
- *  2. 'status' a status being 0 on success or negative when an error occurred,
- *  2. 'result' the resulting data as a JSON object.
+ *  1. 'closure', the user defined closure pointer 'closure',
+ *  2. 'status', a status being 0 on success or negative when an error occurred,
+ *  2. 'result', the resulting data as a JSON object.
  *
- * @param api      The api name of the method to call
- * @param verb     The verb name of the method to call
- * @param args     The arguments to pass to the method
- * @param callback The to call on completion
- * @param closure  The closure to pass to the callback
+ * @param api      the API name of the method to call
+ * @param verb     the verb name of the method to call
+ * @param args     the arguments to pass to the method
+ * @param callback the to call on completion
+ * @param closure  the closure to pass to the callback
  *
  * @see also 'afb_api_call'
  * @see also 'afb_api_call_sync'
@@ -141,10 +140,10 @@ void afb_service_call_legacy(
  * Thus, in the case where 'args' should remain available after
  * the function returns, the function 'json_object_get' shall be used.
  *
- * @param api      The api name of the method to call
- * @param verb     The verb name of the method to call
- * @param args     The arguments to pass to the method
- * @param result   Where to store the result - should call json_object_put on it -
+ * @param api      the API name of the method to call
+ * @param verb     the verb name of the method to call
+ * @param args     the arguments to pass to the method
+ * @param result   where to store the result - should call json_object_put on it -
  *
  * @returns 0 in case of success or a negative value in case of error.
  *

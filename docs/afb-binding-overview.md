@@ -13,22 +13,22 @@ architecture and specially isolation of sensitive functionalities
 for (1) firewalling accesses (2) resilience in case of failures.
 
 A **binding** is loaded by the **binder** either isolated
-or in group when security allows and when performance is expected.
+or in group when security allows it and when performance is expected.
 
-A **binding** can provide 0, 1 or more **API**. **API** are the
+A **binding** can provide 0, 1 or more **APIs**. **APIs** are the
 service implementations and provide a set (not empty) of **verbs**
 endpoints and a set (eventually empty) of **events**.
 
-***Bindings*** are micro services components.
-Such bindings are connected together by the micro
-service framework. The framework is able to run the
+***Bindings*** are micro-services components.
+Such bindings are connected together by the micro-service
+framework. The framework is able to run the
 bindings in the same process, in different processes
-on the same machine or in different computer.
+on the same machine or on different computers.
 
 This book describes how to write a **binding**
 or in other words how to add a new **service** to the system.
 
-This section target developers.
+This section targets developers.
 
 This section shortly explain how to write a binding
 using the C programming language.
@@ -36,15 +36,15 @@ using the C programming language.
 ## Nature of a binding
 
 A ***binding*** is an independent piece of software providing a
-service pluggable into the system. That service is offered
+service that is pluggable into the system. The service is offered
 through named endpoints receiving requests. These named
 endpoints are called **verbs**.
 
-**Verbs**** are grouped in coherent sets called **API**
+**Verbs**** are grouped in a coherent sets called **API**
 (**A**pplication **P**rogramming **I**nterface).
 
 Bindings are usually compiled as a shared library and
-are dynamically loaded by the micro-services  ***binder***.
+are dynamically loaded by the micro-services ***binder***.
 
 The **API** is designated and accessed through its name.
 It contains several **verbs** that implement the ***binding***
@@ -65,13 +65,13 @@ The names of the **verbs** can be any character.
 
 Since version 4 of the framework, distinction is made between upper case
 and lower case latin letters.
-So **API/VERB** DOES NOT MATCH **Api/Verb** or **api/verb** anymore.
+So **API/VERB** DOES NOT MATCH **Api/Verb** nor **api/verb** anymore.
 
 ## Versions of the bindings
 
-The versions 1 and 2 of the binding API are now obsoleted.
+Versions 1 and 2 of the binding API are now obsoleted.
 
-The versions 3 and 4 are available. The version 3 is
-still supported and documented here.
+Versions 3 and 4 are available. Version 3 is
+still supported and documented.
 
-The version 4 is the now growing version.
+Version 4 is the now recommended version.

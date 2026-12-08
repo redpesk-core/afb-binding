@@ -9,7 +9,7 @@
  * Creates a timer handler object
  *
  * @param timer pointer to receive the created timer result
- * @param absolute boolean indicatying if the start is given in absolute (relative to epoch)
+ * @param absolute boolean indicating if the start is given in absolute (relative to epoch)
  * @param start_sec start time in seconds
  * @param start_ms millisecond part of the start time
  * @param count count of time the handler must be called (zero for endlessly)
@@ -40,7 +40,7 @@ afb_timer_create(
 
 ```c
 /**
- * Add one reference to the 'timer' object
+ * Adds one reference to the 'timer' object
  *
  * @param timer the timer object to reference
  *
@@ -56,7 +56,7 @@ afb_timer_addref(
 
 ```c
 /**
- * Remove one reference to the 'timer' object and
+ * Removes one reference to the 'timer' object and
  * destroys the object if not more referenced
  *
  * @param timer the timer object to unreference
@@ -71,7 +71,7 @@ afb_timer_unref(
 
 ```c
 /**
- * Modify the period of a periodic timer.
+ * Modifies the period of a periodic timer.
  * The method can be used within the timer handler.
  * The new period is taken into account immediately.
  * So after return, the timer triggers after the given period.

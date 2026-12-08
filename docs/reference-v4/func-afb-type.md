@@ -6,7 +6,7 @@
 
 ```c
 /**
- * Lookup for an existing type
+ * Lookups for an existing type
  *
  * @param type pointer to the type returned if found
  * @param name name of the searched type
@@ -24,7 +24,7 @@ afb_type_lookup(
 
 ```c
 /**
- * Register a type
+ * Registers a type
  *
  * @param type pointer to the returned created type
  * @param name name of the type to be created
@@ -50,7 +50,7 @@ afb_type_register(
 
 ```c
 /**
- * Get the name of a type
+ * Gets the name of a type
  *
  * @param type the type whose name is queried
  *
@@ -66,7 +66,7 @@ afb_type_name(
 
 ```c
 /**
- * Set the family of the type. An instance of a type naturally converts
+ * Sets the family of the type. An instance of a type naturally converts
  * to an instance of its family.
  *
  * @param type the type whose family is to update
@@ -85,7 +85,7 @@ afb_type_set_family(
 
 ```c
 /**
- * Add a conversion routine to a given type
+ * Adds a conversion routine to a given type
  *
  * @param type the reference type
  * @param to_type the type to convert to
@@ -107,7 +107,7 @@ afb_type_add_convert_to(
 
 ```c
 /**
- * Add a conversion routine from a given type
+ * Adds a conversion routine from a given type
  *
  * @param type the reference type
  * @param from_type the type to convert from
@@ -129,7 +129,7 @@ afb_type_add_convert_from(
 
 ```c
 /**
- * Add an update routine to a given type
+ * Adds an update routine to a given type
  *
  * @param type the reference type
  * @param to_type the type to update to
@@ -151,7 +151,7 @@ afb_type_add_update_to(
 
 ```c
 /**
- * Add an update routine from a given type
+ * Adds an update routine from a given type
  *
  * @param type the reference type
  * @param from_type the type to update from

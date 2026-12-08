@@ -1,6 +1,6 @@
 # Description of verb info
 
-Since afb-libafb version 5.7.0, every API provides implicitely or explicitely
+Since afb-libafb version 5.7.0, every API provides implicitly or explicitly
 the verb `info`.
 
 This verb takes no argument and returns a JSON string describing the API.
@@ -10,19 +10,19 @@ The returned JSON follows one of the formats described below.
 The reason why the format takes more than one form is historical.
 We will first show the latest format and then the legacy one.
 
-But let first discuss how info verb is processed.
+But let's first discuss how info verb is processed.
 
 ## Processing of info verb
 
 When the verb info is queried by a client, libafb follows the below search:
 
-1. If the API declares a info verb, let the implementation of that verb answer.
-   This mode is explicit and it is the responsability of the implemeter to
+1. If the API declares an info verb, let the implementation of that verb answer.
+   This mode is explicit and it is the responsibility of the implementer to
    return a valid description.
 
 2. If the API provided a value for its specification (structure `afb_binding_t`,
-   field `specification`, this specification is supposed to be the JSON description
-   and is returned. It is the responsability of the implementer to provide a valid
+   field `specification`), this specification is supposed to be the JSON description
+   and is returned. It is the responsibility of the implementer to provide a valid
    description in that field (see below for tooling).
 
    The specification can also be set using function `afb_api_set_specification`
@@ -31,8 +31,8 @@ When the verb info is queried by a client, libafb follows the below search:
 3. If none of the previous steps has produced an answer, a description is automatically
    generated for the existing verbs of the API.
 
-The second case, providing a descritpion using `specification` is the preferred one for
-API that are fully defined at compile time.
+The second case, providing a description using `specification` is the preferred one for
+APIs that are fully defined at compile time.
 
 ### example of integration of afb-json2c
 
@@ -50,10 +50,9 @@ static const char spec[] =
 ;
 ```
 
-Note that afb-json2c only produce a string constant, not a variable definition.
+Note that afb-json2c only produces a string constant, not a variable definition.
 For this reason, the variable is declared before the include and a semi colon
-is needed after. This feature allows to write instead of the previous code the
-below code:
+is needed after. This feature allows replacing the previous code by the code below:
 
 ```C
 const afb_binding_t afbBindingExport = {
@@ -127,7 +126,7 @@ Note that adding optional fields does not change the version of the format.
 
 ### VerbDesc, the description of verbs
 
-Decription of verbs are objects looking like:
+Description of verbs are objects looking like:
 
 ```JSON
 {

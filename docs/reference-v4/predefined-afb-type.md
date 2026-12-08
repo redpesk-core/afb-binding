@@ -12,21 +12,21 @@ since version 4.
 | #json_c    | AFB\_PREDEFINED\_TYPE\_JSON\_C   | Type of json object as handled by libjson-c            |
 | #bytearray | AFB\_PREDEFINED\_TYPE\_BYTEARRAY | Type for arrays of bytes (since 4.0.2)                 |
 | #bool      | AFB\_PREDEFINED\_TYPE\_BOOL      | Type of boolean values                                 |
-| #i32       | AFB\_PREDEFINED\_TYPE\_I32       | Type of signed 32 bit integers                         |
-| #u32       | AFB\_PREDEFINED\_TYPE\_U32       | Type of unsigned 32 bit integers                       |
-| #i64       | AFB\_PREDEFINED\_TYPE\_I64       | Type of signed 64 bit integers                         |
-| #u64       | AFB\_PREDEFINED\_TYPE\_U64       | Type of unsigned 64 bit integers                       |
+| #i32       | AFB\_PREDEFINED\_TYPE\_I32       | Type of signed 32 bits integers                         |
+| #u32       | AFB\_PREDEFINED\_TYPE\_U32       | Type of unsigned 32 bits integers                       |
+| #i64       | AFB\_PREDEFINED\_TYPE\_I64       | Type of signed 64 bits integers                         |
+| #u64       | AFB\_PREDEFINED\_TYPE\_U64       | Type of unsigned 64 bits integers                       |
 | #double    | AFB\_PREDEFINED\_TYPE\_DOUBLE    | Type of doubles                                        |
 | #UUID      | AFB\_PREDEFINED\_TYPE\_UUID      | Type of UUID (since 4.2.0)                            |
 
 Below section describes the predefined types. For each of them,
-the following items are explained:
+the following items are detailed:
 
-- **length**: explain the meaning of the length
-- **family**: what is the family of the type
+- **length**: tells the meaning of the length
+- **family**: the family of the type
 - **converters**: implemented converters
 - **updaters**: implemented updaters
-- **examples**: some exemples of use
+- **examples**: some examples of use
 
 For all of them, data is represented by the address to its first byte.
 
@@ -56,7 +56,7 @@ The type AFB\_PREDEFINED\_TYPE\_OPAQUE converts to any of the below types:
 
 The conversion implies the creation of a unique anchor for the given data
 and producing the string representation of that anchor. For example, if the
-created anchor for  a data is the number 0x3f7c, the string representation
+created anchor for a data is the number 0x3f7c, the string representation
 of the opacified data is "#@3f7c".
 
 ### updaters
@@ -97,7 +97,7 @@ Since AFB_BINDING_X4R1_ITF_REVISION == 2
 
 ### length
 
-The count of byte in the array
+The count of bytes in the array
 
 ### flags
 
@@ -131,8 +131,8 @@ zero terminated byte string.
 
 ### length
 
-The length in bytes including the tailing zero.
-A length of zero is compatible with an address of NULL value.
+The length in bytes including the trailing zero.
+A length of zero is compatible with an address with a NULL value.
 
 ### flags
 
@@ -144,15 +144,15 @@ No family
 
 ### converters
 
-- to AFB\_PREDEFINED\_TYPE\_BYTEARRAY: produce the string without the trailing zero
+- to AFB\_PREDEFINED\_TYPE\_BYTEARRAY: produces the string without the trailing zero
 
 - to AFB\_PREDEFINED\_TYPE\_OPAQUE: if the string is a valid opaque representation of
-an opacified data, return that opacified data.
+an opacified data, returns that opacified data.
 
-- to AFB\_PREDEFINED\_TYPE\_JSON: translate the string to its JSON representation.
+- to AFB\_PREDEFINED\_TYPE\_JSON: translates the string to its JSON representation.
 Example: the string `HELLO` produces `"HELLO"`
 
-- to AFB\_PREDEFINED\_TYPE\_JSON\_C: translate the string to its json-c representation.
+- to AFB\_PREDEFINED\_TYPE\_JSON\_C: translates the string to its json-c representation.
 
 ### updaters
 
@@ -191,8 +191,8 @@ Type of json string terminated by a zero, UTF8 or ASCII encoded.
 
 ### length
 
-The length in bytes including the tailing zero.
-A length of zero is compatible with an address of NULL value.
+The length in bytes including the trailing zero.
+A length of zero is compatible with an address with a NULL value.
 
 ### flags
 
@@ -208,9 +208,9 @@ naturally of type AFB\_PREDEFINED\_TYPE\_STRINGZ.
 ### converters
 
 - to AFB\_PREDEFINED\_TYPE\_OPAQUE: if the JSON string is a valid opaque representation of
-an opacified data, return that opacified data.
+an opacified data, returns that opacified data.
 
-- to AFB\_PREDEFINED\_TYPE\_JSON\_C: decode the JSON string to a json-c object and return a data holding it.
+- to AFB\_PREDEFINED\_TYPE\_JSON\_C: decodes the JSON string to a json-c object and returns a data holding it.
 
 ### updaters
 
@@ -242,9 +242,9 @@ No family
 ### converters
 
 - to AFB\_PREDEFINED\_TYPE\_OPAQUE: if the JSON string is a valid opaque representation of
-an opacified data, return that opacified data.
+an opacified data, returns that opacified data.
 
-- to AFB\_PREDEFINED\_TYPE\_JSON: encode the json-c object to its JSON string representation and return a data holding it.
+- to AFB\_PREDEFINED\_TYPE\_JSON: encodes the json-c object to its JSON string representation and returns a data holding it.
 
 ### updaters
 
