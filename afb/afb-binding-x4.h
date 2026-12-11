@@ -97,7 +97,7 @@ afb_data_is_valid(
  *
  * A data is defined by the 5 given values defined here:
  *
- *   - type: is the public type of the data (it can be NULL -not recommanded-)
+ *   - type: is the public type of the data (it can be NULL -not recommended-)
  *   - pointer: a pointer that can be NULL
  *   - size: a size that can be zero but that must be less than 4294967296 (2**32)
  *   - dispose: a function called with closure when data is no more referenced
@@ -363,7 +363,7 @@ afb_data_rw_pointer(
 }
 
 /**
- * Notifies that the data changed and that any of its conversions are not
+ * Notifies that the data changed and that any of its conversions are no
  * more valid.
  *
  * @param data the data that changed
@@ -475,7 +475,7 @@ afb_data_lock_read(
 }
 
 /**
- * Try to locks the data for read. Always return immediately
+ * Tries to lock the data for read. Always returns immediately
  * with a status indicating whether the data has been locked
  * for read or whether it wasn't possible to lock it for read.
  *
@@ -511,7 +511,7 @@ afb_data_lock_write(
 }
 
 /**
- * Try to locks the data for write. Always return immediately
+ * Tries to lock the data for write. Always returns immediately
  * with a status indicating whether the data has been locked
  * for write or whether it wasn't possible to lock it for write.
  *
@@ -531,7 +531,7 @@ afb_data_try_lock_write(
 }
 
 /**
- * Unlock a locked data. It is an error to unlock a data that
+ * Unlocks a locked data. It is an error to unlock a data that
  * the current thread doesn't hold locked.
  *
  * @param data the data to unlock
@@ -545,7 +545,7 @@ afb_data_unlock(
 }
 
 /**
- * Update the value of the given data with the given value
+ * Updates the value of the given data with the given value
  *
  * @param data the data to be changed, must be mutable
  * @param value the value to set to data, possibly with conversion
@@ -562,7 +562,7 @@ afb_data_update(
 }
 
 /**
- * Replace 'data' with the given 'value', taking care to unreference
+ * Replaces 'data' with the given 'value', taking care to unreference
  * the assigned data. But, caution, it does not increment the reference
  * count of the assigned value.
  *
@@ -586,12 +586,12 @@ afb_data_assign(
 }
 
 /**
- * Add one dependency from a data to an other. This ensures
+ * Adds one dependency from a data to another. This ensures
  * that pointers of the data @p to_data can be safely referenced
  * by the data @p from_data
  *
- * @param from_data the data that depends of @p to_data
- * @param to_data that from wich depends @p from_data
+ * @param from_data the data that depends on @p to_data
+ * @param to_data the data on which @p from_data depends
  *
  * @return 0 in case of success or a negative number
  */
@@ -605,10 +605,10 @@ afb_data_dependency_add(
 }
 
 /**
- * Remove one dependency from a data to an other
+ * Removes one dependency from a data to another
  *
- * @param from_data the data that depends of @p to_data
- * @param to_data that from wich depends @p from_data
+ * @param from_data the data that depends on @p to_data
+ * @param to_data the data on which @p from_data depends
  *
  * @return 0 in case of success or a negative number
  */
@@ -640,7 +640,7 @@ afb_data_dependency_drop_all(
  *  @{ */
 
 /**
- * Increase the count of references of the array 'array'
+ * Increases the count of references of the array 'array'
  * that has 'count' data.
  *
  * @param count the count of data in the array
@@ -657,10 +657,10 @@ afb_data_array_addref(
 }
 
 /**
- * Decrease the count of references of the array 'array'
+ * Decreases the count of references of the array 'array'
  * that has 'count' data.
  *
- * Call this function when the data is no more used.
+ * Calls this function when the data is no more used.
  * It destroys the data when the reference count falls to zero.
  *
  * @param count the count of data in the array
@@ -677,10 +677,10 @@ afb_data_array_unref(
 }
 
 /**
- * Get a new instances of items of 'array_data' converted to the
+ * Gets a new instance of items of 'array_data' converted to the
  * corresponding types of 'array_type'
  *
- * If a data are returned (no error case), they MUST be released
+ * If data are returned (no error case), they MUST be released
  * using afb_data_unref.
  *
  * @param count        count of items in the arrays
@@ -871,8 +871,8 @@ afb_req_unref(
 }
 
 /**
- * Send associated to 'req' a message described by 'fmt' and its 'args'
- * to the journal for the verbosity 'level'.
+ * Sends a message with verbosity 'level' to the journal. The message is associated to 'req'
+ * and described by 'fmt' and its 'args'.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
  * (see macros __FILE__, __LINE__ and __func__).
@@ -912,8 +912,8 @@ afb_req_vverbose(
 }
 
 /**
- * Send associated to 'req' a message described by 'fmt' and following parameters
- * to the journal for the verbosity 'level'.
+ * Sends a message with verbosity 'level' to the journal. The message is associated to 'req'
+ * and described by 'fmt' following parameters.
  *
  * 'file', 'line' and 'func' are indicators of position of the code in source files
  * (see macros __FILE__, __LINE__ and __func__).
@@ -963,7 +963,7 @@ afb_req_verbose(
  * 'afb_req_context_set', return that value where 'ptrval' points.
  *
  * Otherwise, call the initialization callback 'initcb' with the given 'closure'
- * to initialize the value. The callback 'initcb' must initialiaze the 3 data
+ * to initialize the value. The callback 'initcb' must initialize the 3 data
  * whose pointers are given: value, freecb and freeclo, as for the function
  * 'afb_req_context_set'.
  *
@@ -974,7 +974,7 @@ afb_req_verbose(
  *
  * @param req the request
  * @param ptrval if not zero the value of the context is returned where pointed
- * @param initcb the initialisation function or NULL
+ * @param initcb the initialization function or NULL
  * @param closure the closure to the creation function
  *
  * @return 0 if context was set, 1 if context has been created, a negative value on error
@@ -1158,10 +1158,10 @@ afb_req_check_permission(
 }
 
 /**
- * Get informations about the client of the
+ * Get information about the client of the
  * request 'req'.
  *
- * Returns an object with client informations:
+ * Returns an object with client information:
  *  {
  *    "pid": int, "uid": int, "gid": int,
  *    "label": string, "id": string, "user": string,
@@ -1315,12 +1315,12 @@ afb_req_subcall(
 /**
  * Makes a call to the method of name 'api' / 'verb' with the parameters 'params'.
  * This call is made in the context of the request 'req'.
- * This call is synchronous, it waits untill completion of the request.
+ * This call is synchronous, it waits until completion of the request.
  * It returns 0 on success or a negative value on error answer.
  *
  * At call, the value pointed by nreplies must be the count of data
  * of the array replies. The values in replies are not used at call and
- * can be anything of anyvalue, the caller does not care or use it.
+ * can be anything of any value, the caller does not care or use it.
  *
  * NOTE: For convenience, the function calls 'afb_data_array_unref' for items of
  * 'params'. Thus, in the case where some data of 'params' should remain
@@ -1367,7 +1367,7 @@ afb_req_subcall_sync(
 
 /**
  * Get a specialized interface for the request 'req'. The nature of the
- * interface is givent by its 'itfid'.
+ * interface is given by its 'itfid'.
  *
  * @since 4.0.3
  * @since AFB_BINDING_X4R1_ITF_REVISION == 3
@@ -1397,7 +1397,7 @@ afb_req_get_interface_by_id(
 
 /**
  * Get a specialized interface for the request 'req'. The nature of the
- * interface is givent by its 'name'.
+ * interface is given by its 'name'.
  *
  * @since 4.0.3
  * @since AFB_BINDING_X4R1_ITF_REVISION == 3
@@ -1511,8 +1511,8 @@ afb_event_addref(
 }
 
 /**
- * Decrease the count of references to 'event'.
- * Call this function when the evenid is no more used.
+ * Decreases the count of references to 'event'.
+ * Call this function when the event is no more used.
  * It destroys the event when the reference count falls to zero.
  *
  * @param event the event
@@ -1601,7 +1601,7 @@ afb_event_broadcast(
  *  @{ */
 
 /**
- * Lookup for an existing type
+ * Lookups for an existing type
  *
  * @param type pointer to the type returned if found
  * @param name name of the searched type
@@ -1618,7 +1618,7 @@ afb_type_lookup(
 }
 
 /**
- * Register a type
+ * Registers a type
  *
  * @param type pointer to the returned created type
  * @param name name of the type to be created
@@ -1643,7 +1643,7 @@ afb_type_register(
 }
 
 /**
- * Get the name of a type
+ * Gets the name of a type
  *
  * @param type the type whose name is queried
  *
@@ -1658,7 +1658,7 @@ afb_type_name(
 }
 
 /**
- * Set the family of the type. An instance of a type naturally converts
+ * Sets the family of the type. An instance of a type naturally converts
  * to an instance of its family.
  *
  * @param type the type whose family is to update
@@ -1676,7 +1676,7 @@ afb_type_set_family(
 }
 
 /**
- * Add a conversion routine to a given type
+ * Adds a conversion routine to a given type
  *
  * @param type the reference type
  * @param to_type the type to convert to
@@ -1697,7 +1697,7 @@ afb_type_add_convert_to(
 }
 
 /**
- * Add a conversion routine from a given type
+ * Adds a conversion routine from a given type
  *
  * @param type the reference type
  * @param from_type the type to convert from
@@ -1718,7 +1718,7 @@ afb_type_add_convert_from(
 }
 
 /**
- * Add an update routine to a given type
+ * Adds an update routine to a given type
  *
  * @param type the reference type
  * @param to_type the type to update to
@@ -1739,7 +1739,7 @@ afb_type_add_update_to(
 }
 
 /**
- * Add an update routine from a given type
+ * Adds an update routine from a given type
  *
  * @param type the reference type
  * @param from_type the type to update from
@@ -2236,7 +2236,7 @@ afb_api_call(
  *
  * At call, the value pointed by nreplies must be the count of data
  * of the array replies. The values in replies are not used at call and
- * can be anything of anyvalue, the caller does not care or use it.
+ * can be anything of any value, the caller does not care or use it.
  *
  * NOTE: For convenience, the function calls 'afb_data_array_unref' for items of
  * 'params'. Thus, in the case where some data of 'params' should remain
@@ -2375,13 +2375,13 @@ afb_api_settings(
  *
  * By default, every API of a same binder are sharing the
  * same session. This policy can be wrong when API of a same
- * binder must be seen as independant of their binder. Calling
+ * binder must be seen as independent of their binder. Calling
  * this verb ensure that the given API run on its own session.
  *
  * @since 4.1.4
  * @since AFB_BINDING_X4R1_ITF_REVISION == 6
  *
- * @param api the api that unshares session
+ * @param api the api that un-shares session
  *
  * @returns 0 in case of success or a negative value in case of error.
  */
@@ -2441,7 +2441,7 @@ afb_api_set_specification(
  * receives 2 parameters:
  *
  *  - the closure as given in the call
- *  - the created api that can be initialised
+ *  - the created api that can be initialized
  *
  * This pre-initialization function must return a negative value to abort
  * the creation of the api. Otherwise, it returns a non-negative value to
@@ -2479,7 +2479,7 @@ afb_create_api(
  * Queue the job defined by 'callback' and 'argument' for being executed asynchronously
  * in this thread (later) or in an other thread.
  *
- * If 'delay' is not 0, it represent the minimal delay in miliseconds before the start
+ * If 'delay' is not 0, it represent the minimal delay in milliseconds before the start
  * of the job.
  *
  * If 'timeout' is not 0, it represent the maximum execution time for the job in seconds.
@@ -2489,7 +2489,7 @@ afb_create_api(
  * are executed in sequence in the order of there submission.
  *
  * The job is executed with the monitoring of its time and some signals like SIGSEGV and
- * SIGFPE. When a such signal is catched, the job is terminated and reexecuted but with
+ * SIGFPE. When a such signal is caught, the job is terminated and re-executed but with
  * signum being the signal number (SIGALRM when timeout expired).
  *
  * When executed, the callback function receives 2 arguments:
@@ -2706,12 +2706,12 @@ afb_type_t _AFB_PREDEFINED_TYPE_UUID_() { return NULL; }
  *  @{ */
 
 /**
- * Creates a callback for handling asynchronousely the events associated with
+ * Creates a callback for asynchronously handling the events associated with
  * the file descriptor 'fd'.
  *
  * @param efd pointer to receive the created evfd result
  * @param fd  the file descriptor to be handled
- * @param events the events for triggerring callbacks (see epoll_ctl)
+ * @param events the events for triggering callbacks (see epoll_ctl)
  * @param handler the callback handler
  * @param closure the closure for the handler
  * @param autounref boolean, if not null the evfd if automatically unreferenced at close
@@ -2751,7 +2751,7 @@ afb_evfd_addref(
 
 /**
  * Remove one reference to the evfd object 'efd' and
- * destroys the object if not more referenced
+ * destroys the object if not referenced anymore
  *
  * @param efd the object to unreference
  */
@@ -2817,7 +2817,7 @@ afb_evfd_set_events(
  * Creates a timer handler object
  *
  * @param timer pointer to receive the created timer result
- * @param absolute boolean indicatying if the start is given in absolute (relative to epoch)
+ * @param absolute boolean indicating if the start is given in absolute (relative to epoch)
  * @param start_sec start time in seconds
  * @param start_ms millisecond part of the start time
  * @param count count of time the handler must be called (zero for endlessly)
@@ -2850,7 +2850,7 @@ afb_timer_create(
 }
 
 /**
- * Add one reference to the 'timer' object
+ * Adds one reference to the 'timer' object
  *
  * @param timer the timer object to reference
  *
@@ -2865,7 +2865,7 @@ afb_timer_addref(
 }
 
 /**
- * Remove one reference to the 'timer' object and
+ * Removes one reference to the 'timer' object and
  * destroys the object if not more referenced
  *
  * @param timer the timer object to unreference
@@ -2879,7 +2879,7 @@ afb_timer_unref(
 }
 
 /**
- * Modify the period of a periodic timer.
+ * Modifies the period of a periodic timer.
  * The method can be used within the timer handler.
  * The new period is taken into account immediately.
  * So after return, the timer triggers after the given period.
