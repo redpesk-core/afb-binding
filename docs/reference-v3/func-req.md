@@ -202,6 +202,7 @@ void afb_req_vverbose(
  * @param ... the arguments of the format 'fmt'
  *
  * @see printf
+ * @see afb_req_vverbose
  */
 void afb_req_verbose(
 			afb_req_t req,
@@ -677,7 +678,41 @@ int afb_req_session_set_LOA(
 			unsigned level);
 ```
 
+### afb_req_ession_get_LOA
+
+```c
+/**
+ * Gets the current level of assurance of the session of 'req'.
+ *
+ * @param req the request
+ *
+ * @return the current LOA, a value of 0 to 7
+ */
+unsigned afb_req_ession_get_LOA(
+			afb_req_t req);
+```
+
+
 ## Credential/client functions
+
+### afb_req_check_permission
+
+```c
+/**
+ * Checks whether the 'permission' is granted or not to the client
+ * identified by 'req'.
+ *
+ * @param req the request
+ * @param permission string to check
+ * @param callback that receive the result of the check
+ * @param closure closure for the callback
+ */
+void afb_req_check_permission(
+			afb_req_t req,
+			const char *permission,
+			void (*callback)(void *closure, int status, afb_req_t req),
+			void *closure)
+```
 
 ### afb_req_has_permission
 
@@ -685,6 +720,8 @@ int afb_req_session_set_LOA(
 /**
  * Check whether the 'permission' is granted or not to the client
  * identified by 'req'.
+ *
+ * @deprecated use @ref afb_req_check_permission
  *
  * @param req the request
  * @param permission string to check

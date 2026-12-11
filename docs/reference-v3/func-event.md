@@ -39,7 +39,7 @@ const char *afb_event_name(
 /**
  * Decreases the count of references to 'event'.
  * Call this function when the event is no more used.
- * It destroys the event_x2 when the reference count falls to zero.
+ * It destroys the event when the reference count falls to zero.
  *
  * @param event the event
  */

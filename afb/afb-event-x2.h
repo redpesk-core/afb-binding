@@ -39,7 +39,47 @@ static inline int afb_event_x2_is_valid(struct afb_event_x2 *event)
 }
 
 /**
- * Broadcasts widely an event of 'event' with the data 'object'.
+ * Gets the name associated to 'event'.
+ *
+ * @param event the event whose name is requested
+ *
+ * @return the name of the event
+ *
+ * The returned name can be used until call to 'afb_event_unref'.
+ * It shouldn't be freed.
+ */
+static inline const char *afb_event_x2_name(struct afb_event_x2 *event)
+{
+	return event->itf->name(event);
+}
+
+/**
+ * Decreases the count of references to 'event'.
+ * Call this function when the event is no more used.
+ * It destroys the event when the reference count falls to zero.
+ *
+ * @param event the event
+ */
+static inline void afb_event_x2_unref(struct afb_event_x2 *event)
+{
+	event->itf->unref(event);
+}
+
+/**
+ * Increases the count of references to 'event'
+ *
+ * @param event the event
+ *
+ * @return the event
+ */
+static inline struct afb_event_x2 *afb_event_x2_addref(
+					struct afb_event_x2 *event)
+{
+	return event->itf->addref(event);
+}
+
+/**
+ * Widely broadcasts an event of 'event' with the data 'object'.
  * 'object' can be NULL.
  *
  * For convenience, the function calls 'json_object_put' for 'object'.
@@ -79,46 +119,6 @@ static inline int afb_event_x2_push(
 			struct json_object *object)
 {
 	return event->itf->push(event, object);
-}
-
-/**
- * Gets the name associated to 'event'.
- *
- * @param event the event whose name is requested
- *
- * @return the name of the event
- *
- * The returned name can be used until call to 'afb_event_x2_unref'.
- * It shouldn't be freed.
- */
-static inline const char *afb_event_x2_name(struct afb_event_x2 *event)
-{
-	return event->itf->name(event);
-}
-
-/**
- * Decrease the count of references to 'event'.
- * Call this function when the evenid is no more used.
- * It destroys the event_x2 when the reference count falls to zero.
- *
- * @param event the event
- */
-static inline void afb_event_x2_unref(struct afb_event_x2 *event)
-{
-	event->itf->unref(event);
-}
-
-/**
- * Increases the count of references to 'event'
- *
- * @param event the event
- *
- * @return the event
- */
-static inline struct afb_event_x2 *afb_event_x2_addref(
-					struct afb_event_x2 *event)
-{
-	return event->itf->addref(event);
 }
 
 /** @} */

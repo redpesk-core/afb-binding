@@ -131,7 +131,7 @@ int afb_api_wants_log_level(
  * @param level the level of the message
  * @param file the source file that logs the messages or NULL
  * @param line the line in the source file that logs the message
- * @param func the name of the function in the source file that logs
+ * @param func the name of the function in the source file that logs or NULL
  * @param fmt the format of the message as in printf
  * @param args the arguments to the format string of the message as a va_list
  *
@@ -172,7 +172,7 @@ void afb_api_vverbose(
  * @param level the level of the message
  * @param file the source file that logs the messages or NULL
  * @param line the line in the source file that logs the message
- * @param func the name of the function in the source file that logs
+ * @param func the name of the function in the source file that logs or NULL
  * @param fmt the format of the message as in printf
  * @param ... the arguments to the format string of the message
  *
@@ -393,7 +393,8 @@ int afb_api_call_sync(
  * @param callback the job as a callback function
  * @param argument the argument to pass to the queued job
  * @param group the group of the job, NULL if no group
- * @param timeout the timeout of execution of the job
+ * @param timeout if positive or null, the timeout in seconds of execution of the job
+ *                if negative, the delay in milliseconds before executing the job
  *
  * @return 0 in case of success or -1 in case of error with errno set appropriately.
  */
@@ -427,7 +428,7 @@ int afb_api_queue_job(
  * @param name the event name suffix
  * @param object the object that comes with the event
  *
- * @return 0 in case of success or -1 in case of error
+ * @return the count of clients that received the event.
  */
 int afb_api_broadcast_event(
 			afb_api_t api,
